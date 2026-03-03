@@ -101,7 +101,7 @@ class WorldMeshCollision(WorldPrimitiveCollision):
         max_nmesh = len(world_model.mesh)
         if max_nmesh > 0:
             if self._mesh_tensor_list is None or self._mesh_tensor_list[0].shape[1] < max_nmesh:
-                log_warn("Creating new Mesh cache: " + str(max_nmesh))
+                log_info("Creating new Mesh cache: " + str(max_nmesh))
                 self._create_mesh_cache(max_nmesh)
 
             # load all meshes as a batch:
@@ -130,7 +130,7 @@ class WorldMeshCollision(WorldPrimitiveCollision):
         """
         max_nmesh = max([len(x.mesh) for x in world_config_list])
         if self._mesh_tensor_list is None or self._mesh_tensor_list[0].shape[1] < max_nmesh:
-            log_warn("Creating new Mesh cache: " + str(max_nmesh))
+            log_info("Creating new Mesh cache: " + str(max_nmesh))
             self._create_mesh_cache(max_nmesh)
 
         for env_idx, world_model in enumerate(world_config_list):
